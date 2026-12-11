@@ -38,7 +38,7 @@
   --flow:      1.1rem;                       /* gap between stacked text */
   --gap:       clamp(2rem, 5vw, 4.5rem);     /* major block gap */
   --section-y: clamp(2.8rem, 7vw, 6.5rem);   /* section vertical rhythm */
-  --page-top:  clamp(4.5rem, 9vw, 7rem);     /* clears the fixed corner chrome */
+  --page-top:  clamp(4.5rem, 9vw, 7rem);     /* clears the fixed menu */
   --pad:       clamp(1.1rem, 4vw, 3.4rem);   /* page side padding */
   --maxw:      1320px;
 
@@ -131,49 +131,19 @@ html.is-past-hero .topfade--hero { opacity: 1; }
 html.is-past-hero .site-nav--hero a { color: var(--ink); }
 html.is-past-hero .site-nav--hero a:hover { color: var(--accent-ink); opacity: 1; }
 
-/* — Chrome: fixed corner controls (no header/footer) ——————————— */
-.chrome {
-  position: fixed; z-index: 50; display: flex; align-items: center; gap: var(--space-2xs);
-  /* right edge aligns with the page/image gutter so it never overshoots them */
-  top: clamp(0.8rem, 2vw, 1.3rem); right: var(--pad);
-}
-.chrome__ic {
-  width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); border-radius: var(--pill);
-  color: var(--ink); background: color-mix(in srgb, var(--paper) 30%, transparent);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-}
-.chrome__ic:hover { color: var(--accent-ink); border-color: var(--accent); }
-.chrome svg { width: 16px; height: 16px; fill: currentColor; }
-
 /* — Header ————————————————————————————————————————————————————
-   The wordmark/home link pins to the far-left (image edge); the section links
-   align to the content gutter (where page titles & the hero wordmark sit).
-   Both are vertically centred on the corner social icons (34px). */
-.site-nav__home {
-  position: fixed; z-index: 50; top: clamp(0.8rem, 2vw, 1.3rem);
-  left: var(--pad); height: 34px; display: flex; align-items: center;
-  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
-  letter-spacing: var(--tracking-wide); font-size: 0.95rem; line-height: 1;
-  white-space: nowrap; color: var(--ink);
-}
-.site-nav__home:hover { color: var(--accent-ink); }
-
+   Only the section links, fixed top-left on the content gutter (where page
+   titles & the hero wordmark sit). No logo and no social buttons: Instagram
+   and Facebook are under Stay in touch on About. */
 .site-nav {
-  --nav-logo-clear: 0px;  /* no home link on hero pages → align straight to gutter */
   position: fixed; z-index: 50; top: clamp(0.8rem, 2vw, 1.3rem);
-  /* align links to the content gutter; never let them crowd the home link */
-  left: max(calc(var(--pad) + var(--nav-logo-clear)), calc((100vw - var(--maxw)) / 2 + var(--pad)));
-  height: 34px;  /* match the social-icon buttons so we share their centre line */
+  left: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));   /* the content gutter */
+  height: 34px;
   display: flex; align-items: center; gap: clamp(0.85rem, 2.6vw, 1.8rem);
   font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.08em; font-size: clamp(0.78rem, 2.4vw, 0.95rem);
   line-height: 1; white-space: nowrap;
 }
-/* inner pages have the home link on the left (~113px wide single line) — keep
-   the section links just clear of it; they snap to the content gutter once it's
-   wide enough that the gutter clears the logo on its own */
-.site-nav--withlogo { --nav-logo-clear: 8rem; }
 .site-nav a { color: var(--ink); }
 .site-nav a:hover { color: var(--accent-ink); }
 /* over a (dark-scrimmed) hero, stay white */
@@ -530,23 +500,19 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
   .featured { grid-template-columns: 1fr; }
   .featured__media { aspect-ratio: 16 / 10; }
 }
-/* phones: logo, links and icons don't fit one line, so the header takes two
-   rows. Subpages keep the logo and icons on top with the section links beneath;
-   the home page (no logo, no icons) keeps its links on top, with the newsletter
-   pill beneath. The scrim and the page's top padding grow to clear both rows. */
+/* phones: the home page's links and newsletter pill don't fit one line, so its
+   pill drops to a second row and the hero's top padding clears both rows. Every
+   other page has one row of links. */
 @media (max-width: 680px) {
   :root { --row2: calc(clamp(0.8rem, 2vw, 1.3rem) + 48px); }
-  .site-nav--withlogo { --nav-logo-clear: 0px; top: var(--row2); }
   .site-nav .site-nav__newsletter { position: fixed; top: calc(var(--row2) + 3px); left: var(--pad); margin-block: 0; }
-  .topfade { height: calc(var(--row2) + 64px); }
-  .page, .hero { padding-top: calc(var(--row2) + 4rem); }
+  .hero { padding-top: calc(var(--row2) + 4rem); }
+  .page { padding-top: 6rem; }   /* flat pages start below the header's 96 px scrim */
 }
 @media (max-width: 600px) {
-  .site-nav__home { font-size: 0.85rem; }
   .site-nav { gap: 0.9rem; font-size: 0.74rem; }
   /* roomier tap targets on touch (hit area grows without shifting the layout) */
   .site-nav a { padding-block: 0.5rem; margin-block: -0.5rem; }
-  .chrome__ic { width: 36px; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
