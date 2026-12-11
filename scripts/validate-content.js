@@ -52,6 +52,21 @@ for (const f of fs.readdirSync(evDir).filter((f) => f.endsWith(".md"))) {
     fail(f, `video file not found (got ${JSON.stringify(data.video)})`);
 }
 
+// gallery videos: an uploaded loop is an .mp4 that exists, its poster too
+try {
+  const gal = JSON.parse(fs.readFileSync(path.join(root, "content/gallery.json"), "utf8"));
+  (gal.videos || []).forEach((v, i) => {
+    const where = `gallery.json videos[${i}]`;
+    if (!v || (!v.url && !v.file)) return fail(where, "needs a YouTube URL or a video file");
+    for (const k of ["file", "poster"]) {
+      if (!v[k]) continue;
+      if (!String(v[k]).startsWith("/assets/")) fail(where, `${k} should be a /assets/… path (got ${JSON.stringify(v[k])})`);
+      else if (!fs.existsSync(path.join(root, "src", String(v[k])))) fail(where, `${k} not found (got ${JSON.stringify(v[k])})`);
+    }
+    if (v.file && !/\.mp4$/i.test(String(v.file))) fail(where, `file should be an .mp4 (got ${JSON.stringify(v.file)})`);
+  });
+} catch (e) { fail("content/gallery.json", "invalid JSON — " + e.message); }
+
 // interviews (optional folder)
 const ivDir = path.join(root, "content/interviews");
 for (const f of fs.existsSync(ivDir) ? fs.readdirSync(ivDir).filter((f) => f.endsWith(".md")) : []) {

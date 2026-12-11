@@ -18,9 +18,15 @@ ogImageAlt: A photograph from a Lumen Project happening
 {% if galleryVideos.length %}
 <div class="gallery-videos">
   {% for v in galleryVideos %}
+  {% if v.file %}
+  <figure class="gallery-video gallery-video--loop">
+    <video muted loop playsinline preload="none"{% if v.poster %} poster="{{ v.poster | img }}"{% endif %} aria-label="{{ v.title or 'Lumen Project video' }}" data-loop><source src="{{ v.file | img }}" type="video/mp4" /></video>
+  </figure>
+  {% else %}
   <figure class="gallery-video">
     <iframe src="{{ v.embed }}" title="{{ v.title or 'Lumen Project video' }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </figure>
+  {% endif %}
   {% endfor %}
 </div>
 {% endif %}

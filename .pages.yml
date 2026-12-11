@@ -35,6 +35,12 @@ media:
     output: /assets/video/events
     extensions: [mp4]
     maxsize: 5MB
+  - name: clips
+    label: Gallery video files
+    input: src/assets/video/gallery
+    output: /assets/video/gallery
+    extensions: [mp4, jpg, jpeg, png, webp]
+    maxsize: 8MB
 
 content:
   - name: events
@@ -108,14 +114,16 @@ content:
       - name: videos
         label: Videos (YouTube)
         type: object
-        description: "Paste a YouTube link for each video — shown at the top of the Gallery page. Drag to reorder."
+        description: "Paste a YouTube link for each video, or upload a short MP4 loop — shown at the top of the Gallery page. Drag to reorder."
         list:
           sortable: true
           collapsible:
             collapsed: true
             summary: '{title}'
         fields:
-          - { name: url, label: YouTube URL, type: string, pattern: '^$|^https?://' }
+          - { name: url, label: YouTube URL, type: string, pattern: '^$|^https?://', description: "A YouTube link, or leave it empty and upload a video file below" }
+          - { name: file, label: Video file (instead of YouTube), type: file, options: { media: clips, extensions: [mp4], maxsize: 8MB }, description: "Optional. A short MP4 without sound, under 8 MB. It plays muted and on repeat across the full width, above the YouTube videos' row. Add a poster too." }
+          - { name: poster, label: Poster (for the video file), type: image, options: { media: clips }, description: "A still from the video, shown while it loads and for visitors who turn off motion" }
           - { name: title, label: Title (shown to screen readers), type: string }
       - name: photos
         label: Photos
