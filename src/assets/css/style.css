@@ -53,7 +53,7 @@
   --ink:        #e6e9f3;
   --ink-dim:    #9aa0b8;
   --line:       rgba(230, 233, 243, 0.14);
-  --accent:     #fff;             /* links, badges, the newsletter pill: white on the dark page */
+  --accent:     #fff;             /* links, badges, the current menu item (fallback; the artwork sets it) */
   --accent-ink: #fff;             /* accent used as text */
   --on-accent:  #0a0b11;          /* text on an accent fill */
   --hero-ink:   #fff;             /* text over the dark hero scrim (event hero) */
@@ -153,7 +153,7 @@ html.is-past-hero .site-nav--hero a:hover { color: var(--accent-ink); opacity: 1
 .site-nav a[aria-current="page"],
 .site-nav a[aria-current="page"]:hover,
 html.is-past-hero .site-nav--hero a[aria-current="page"] {
-  /* current page: the accent fill, the same height as the newsletter pill. The
+  /* current page: the accent fill, 28 px tall in the 34 px menu row. The
      fill reaches into the gaps (padding cancelled by a negative margin), so the
      links keep the same positions whichever one is current */
   display: inline-flex; align-items: center; height: 28px; padding: 0 0.65em; margin: 0 -0.65em;
@@ -297,16 +297,6 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 }
 .featured .badge { position: absolute; top: var(--space-sm); left: var(--space-sm); }
 
-/* newsletter call-to-action pill in the home navigation — the badge fill, sized up to
-   read as a button. Hover mixes the accent toward the white hero ink, so it lifts
-   without a second colour. */
-.badge--cta {
-  display: inline-flex; align-items: center; gap: 0.7ch;
-  padding: 0.62em 1.15em; font-size: 0.78rem;
-}
-.badge--cta:hover { background: color-mix(in srgb, var(--accent) 80%, var(--hhero-ink)); }
-.site-nav.site-nav--hero .site-nav__newsletter,
-.site-nav.site-nav--hero .site-nav__newsletter:hover { color: var(--on-accent); opacity: 1; }
 
 /* an event page can't use .page — its hero replaces the top padding — but it
    still needs .page's bottom room, or the prev/next nav ends flush to the fold */
@@ -502,14 +492,17 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
   .featured { grid-template-columns: 1fr; }
   .featured__media { aspect-ratio: 16 / 10; }
 }
-/* phones: the home page's links and newsletter pill don't fit one line, so its
-   pill drops to a second row and the hero's top padding clears both rows. Every
-   other page has one row of links. */
+/* phones: flat pages start below the header's 96 px scrim */
 @media (max-width: 680px) {
+  .page { padding-top: 6rem; }
+}
+/* narrow phones: the home page's links and its newsletter link don't fit one
+   line (measured: they do from about 405 px), so the newsletter link drops to a
+   second row and the hero's top padding clears both rows */
+@media (max-width: 420px) {
   :root { --row2: calc(clamp(0.8rem, 2vw, 1.3rem) + 48px); }
-  .site-nav .site-nav__newsletter { position: fixed; top: calc(var(--row2) + 3px); left: var(--pad); margin-block: 0; }
+  .site-nav .site-nav__newsletter { position: fixed; top: var(--row2); left: var(--pad); height: 34px; display: flex; align-items: center; margin-block: 0; padding-block: 0; }
   .hero { padding-top: calc(var(--row2) + 4rem); }
-  .page { padding-top: 6rem; }   /* flat pages start below the header's 96 px scrim */
 }
 @media (max-width: 600px) {
   .site-nav { gap: 0.9rem; font-size: 0.74rem; }
