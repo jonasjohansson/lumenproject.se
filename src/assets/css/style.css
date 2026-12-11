@@ -153,8 +153,10 @@ html.is-past-hero .site-nav--hero a:hover { color: var(--accent-ink); opacity: 1
 .site-nav a[aria-current="page"],
 .site-nav a[aria-current="page"]:hover,
 html.is-past-hero .site-nav--hero a[aria-current="page"] {
-  /* current page: the accent fill, the same height as the newsletter pill */
-  display: inline-flex; align-items: center; height: 28px; padding: 0 0.85em; margin-block: 0;
+  /* current page: the accent fill, the same height as the newsletter pill. The
+     fill reaches into the gaps (padding cancelled by a negative margin), so the
+     links keep the same positions whichever one is current */
+  display: inline-flex; align-items: center; height: 28px; padding: 0 0.65em; margin: 0 -0.65em;
   background: var(--accent); color: var(--on-accent); border-radius: var(--pill); opacity: 1;
 }
 

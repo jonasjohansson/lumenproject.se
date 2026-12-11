@@ -64,10 +64,11 @@
      gets one too, held at opacity 0 until its hero has scrolled past (see head). #}
   {% if current != 'home' %}<div class="topfade{% if hasHero %} topfade--hero{% endif %}" aria-hidden="true"></div>{% endif %}
 
-  {# header: only the section links, on the content gutter. Hero pages (home,
-     events) set them white over the image. #}
+  {# header: Lumen (the way home) and the section links, on the content gutter.
+     Hero pages (home, events) set them white over the image. #}
   {% set bare = current == 'home' or hasHero %}
   <nav class="site-nav{% if bare %} site-nav--hero{% endif %}" aria-label="Sections">
+    <a href="/"{% if current == 'home' %} aria-current="page"{% endif %}>Lumen</a>
     <a href="/events/"{% if current == 'events' %} aria-current="page"{% endif %}>Events</a>
     <a href="/interviews/"{% if current == 'interviews' %} aria-current="page"{% endif %}>Interviews</a>
     <a href="/gallery/"{% if current == 'gallery' %} aria-current="page"{% endif %}>Gallery</a>
