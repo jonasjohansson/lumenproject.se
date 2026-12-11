@@ -19,6 +19,9 @@ Each event is a form. The important fields:
 - **Admission** — free text, e.g. `350 SEK` or `Free`.
 - **Ticket URL** — must start with `https://`. Put ticket links *here*, not in
   the description.
+- **Tickets on sale from** (optional) — a date. The Tickets button stays
+  hidden until then and appears with the nightly rebuild, at about 00:15 that
+  day. Use it to save the ticket link before the sale opens.
 - **Poster / graphic** — the artwork at the top of the event page and in link
   previews. A roughly landscape (≈2:1) image previews best when shared; a square
   poster will fall back to the site's default share image.

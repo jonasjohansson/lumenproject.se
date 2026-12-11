@@ -57,6 +57,7 @@ content:
       - { name: city, label: City, type: string, description: "Defaults to Stockholm if left blank" }
       - { name: price, label: Admission, type: string, description: "e.g. “350 SEK” or “Free”" }
       - { name: ticketUrl, label: Ticket URL, type: string, pattern: '^$|^https?://' }
+      - { name: ticketsFrom, label: Tickets on sale from, type: date, options: { format: yyyy-MM-dd }, description: "Optional. The Tickets button stays hidden until this date. The site rebuilds just after midnight each night, so the button appears at about 00:15 that day. Leave empty to show it as soon as you save." }
       - { name: image, label: Poster / graphic, type: image, options: { media: events }, description: "Shown at the top of the event page and in link previews" }
       - { name: video, label: Video loop, type: file, options: { media: videos, extensions: [mp4], maxsize: 5MB }, description: "Optional. A short MP4 loop without sound, under 5 MB (ask Jonas to compress a larger file). It plays muted and on repeat in place of the poster, at the top of the event page and on the home page card. The poster above shows while it loads and for visitors who turn off motion, so upload both." }
       - { name: photo, label: Event photo, type: image, options: { media: photos }, description: "Optional. A past event with no poster leads with this photo instead" }

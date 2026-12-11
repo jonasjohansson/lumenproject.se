@@ -38,6 +38,8 @@ for (const f of fs.readdirSync(evDir).filter((f) => f.endsWith(".md"))) {
   if (!data.title || !String(data.title).trim()) fail(f, "missing title");
   if (!data.date || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr(data.date)))
     fail(f, `date must be YYYY-MM-DD (got ${JSON.stringify(data.date)})`);
+  if (data.ticketsFrom && !/^\d{4}-\d{2}-\d{2}$/.test(dateStr(data.ticketsFrom)))
+    fail(f, `ticketsFrom must be YYYY-MM-DD (got ${JSON.stringify(data.ticketsFrom)})`);
   if (data.time && !TIME_RE.test(String(data.time)))
     fail(f, `time should be a range like 15:00-21:00 (got ${JSON.stringify(data.time)})`);
   for (const k of ["image", "photo", "video"]) {

@@ -148,6 +148,7 @@ module.exports = function () {
       City: d.city || "",
       Price: d.price || "",
       TicketURL: d.ticketUrl || "",
+      TicketsFrom: ymd(d.ticketsFrom),
       ImageURL: d.image || "",
       Photo: d.photo || "",
       Video: d.video || "",
@@ -185,6 +186,10 @@ module.exports = function () {
     const ogShare = lr >= 1.4 && lr <= 2.2 && leadDims.width >= 600 ? lead : "";
     return {
       ...e,
+      // a ticket link with a later "on sale from" date stays out of the build
+      // (button, structured data, interview pages) until the nightly rebuild
+      // on that Stockholm date
+      TicketURL: e.TicketsFrom && e.TicketsFrom > today ? "" : e.TicketURL,
       url: `/events/${e.slug}/`,
       datedUrl: dated ? `/events/${e.Date.replace(/-/g, "/")}/${e.slug}/` : "",
       rootUrl: `/${e.slug}/`,
