@@ -1,5 +1,6 @@
 {
   "videos": [
+    { "file": "/assets/video/gallery/lumen-nordiska-glidephotos.mp4", "poster": "/assets/video/gallery/lumen-nordiska-glidephotos.jpg", "title": "Lumen Project x Nordiska Museet, filmed by Martynas Justinevicius" },
     { "url": "https://youtu.be/HQBc-7K4Vig", "title": "Lumen Project / Spring 6.4" },
     { "url": "https://youtu.be/FZOdE_64Xio", "title": "Lumen Project / Spring 22.2" }
   ],
