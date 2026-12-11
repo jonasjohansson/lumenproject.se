@@ -4,6 +4,8 @@ date: "2027-02-28"
 time: 15:00-21:00
 venue: Eric Ericsonhallen
 city: Stockholm
+ticketUrl: https://tickets.nortic.se/ticket/show/370341
+ticketsFrom: "2026-12-14"
 image: /assets/img/events/lumen-spring-2027.jpg
 video: /assets/video/events/lumen-spring-2027.mp4
 credits: |-
