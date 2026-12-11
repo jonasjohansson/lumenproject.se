@@ -117,6 +117,27 @@
     {{ content | safe }}
   </main>
 
+  {# event video loops (event hero, home card) are muted and carry no audio track;
+     they start here rather than by autoplay, so they hold still on the poster for
+     visitors who turn off motion and when a browser refuses to play #}
+  <script>
+    (function () {
+      var vids = [].slice.call(document.querySelectorAll("video[data-loop]"));
+      if (!vids.length) return;
+      var still = matchMedia("(prefers-reduced-motion: reduce)");
+      function run() {
+        vids.forEach(function (v) {
+          if (still.matches) { v.pause(); return; }
+          v.muted = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+      }
+      run();
+      if (still.addEventListener) still.addEventListener("change", run);
+    })();
+  </script>
+
   {% if current == 'home' %}
   <script type="application/ld+json">
   {

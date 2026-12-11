@@ -6,6 +6,7 @@
  *    content/interviews/*.md — one Markdown file per interview
  *    content/settings.json — site text/links + artists/partners/media
  *    src/assets/img/events/— event posters (uploaded via the CMS)
+ *    src/assets/video/events/ — event video loops (uploaded via the CMS)
  *
  *  Editors use Pages CMS; each save commits files here, which triggers
  *  the GitHub Action to rebuild and deploy. No external service at build.
@@ -149,6 +150,7 @@ module.exports = function () {
       TicketURL: d.ticketUrl || "",
       ImageURL: d.image || "",
       Photo: d.photo || "",
+      Video: d.video || "",
       Lineup: Array.isArray(d.lineup) ? d.lineup.filter((x) => x && x.name) : [],
       Description: (d.description != null ? String(d.description) : (g.content || "")).trim(),
       Credits: (d.credits != null ? String(d.credits) : "").trim(),

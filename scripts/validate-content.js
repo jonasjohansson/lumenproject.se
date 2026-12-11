@@ -4,7 +4,8 @@
      - .pages.yml is valid YAML, content/settings.json is valid JSON
      - every event has a title and a valid YYYY-MM-DD date
      - time, if present, looks like a start-end range (matches the CMS pattern)
-     - image/photo paths, if present, are root-absolute
+     - image/photo/video paths, if present, are root-absolute; a video is an
+       .mp4 that exists in the repo
      - every interview has a title, a valid date and (if set) an existing event
    Exits non-zero (with a readable list) when anything fails. */
 const fs = require("fs");
@@ -39,10 +40,14 @@ for (const f of fs.readdirSync(evDir).filter((f) => f.endsWith(".md"))) {
     fail(f, `date must be YYYY-MM-DD (got ${JSON.stringify(data.date)})`);
   if (data.time && !TIME_RE.test(String(data.time)))
     fail(f, `time should be a range like 15:00-21:00 (got ${JSON.stringify(data.time)})`);
-  for (const k of ["image", "photo"]) {
+  for (const k of ["image", "photo", "video"]) {
     if (data[k] && !String(data[k]).startsWith("/assets/"))
       fail(f, `${k} should be a /assets/… path (got ${JSON.stringify(data[k])})`);
   }
+  if (data.video && !/\.mp4$/i.test(String(data.video)))
+    fail(f, `video should be an .mp4 file (got ${JSON.stringify(data.video)})`);
+  if (data.video && !fs.existsSync(path.join(root, "src", String(data.video))))
+    fail(f, `video file not found (got ${JSON.stringify(data.video)})`);
 }
 
 // interviews (optional folder)

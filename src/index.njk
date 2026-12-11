@@ -28,7 +28,10 @@ eleventyComputed:
 
     {% if lumen.nextEvent %}
     <div class="hero__scrolls">
-      <a class="nextev" href="{{ lumen.nextEvent.url }}">
+      {% set ne = lumen.nextEvent %}
+      <a class="nextev{% if ne.Video or ne.LeadURL %} nextev--media{% endif %}" href="{{ ne.url }}">
+        {% if ne.Video %}<video class="nextev__media" muted loop playsinline preload="none"{% if ne.LeadURL %} poster="{{ ne.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ne.Video | img }}" type="video/mp4" /></video>
+        {% elif ne.LeadURL %}<img class="nextev__media" src="{{ ne.LeadURL | img }}" alt="" decoding="async" />{% endif %}
         <span class="k">Upcoming</span>
         <span class="nextev__t">{{ lumen.nextEvent.Title }}</span>
         <span class="nextev__m">{{ lumen.nextEvent.Date | eventDate }}{% if lumen.nextEvent.Venue %} &middot; {{ lumen.nextEvent.Venue }}{% endif %}</span>
