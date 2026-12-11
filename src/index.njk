@@ -23,14 +23,10 @@ eleventyComputed:
 
     {% if ne %}
     <div class="hero__scrolls">
-      {# the card carries the artwork only when the hero doesn't already #}
-      {% set cardArt = not heroArt and (ne.Video or ne.LeadURL) %}
-      <a class="nextev{% if cardArt %} nextev--media{% endif %}" href="{{ ne.url }}">
-        {% if cardArt and ne.Video %}<video class="nextev__media" muted loop playsinline preload="none"{% if ne.LeadURL %} poster="{{ ne.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ne.Video | img }}" type="video/mp4" /></video>
-        {% elif cardArt %}<img class="nextev__media" src="{{ ne.LeadURL | img }}" alt="" decoding="async" />{% endif %}
+      <a class="nextev" href="{{ ne.url }}">
         <span class="k">Upcoming</span>
         <span class="nextev__t">{{ ne.Title }}</span>
-        <span class="nextev__m">{{ ne.Date | eventDate }}{% if ne.Venue %} &middot; {{ ne.Venue }}{% endif %}</span>
+        <span class="nextev__m"><span>{{ ne.Date | eventDate }}</span>{% if ne.Venue %} &middot; <span>{{ ne.Venue }}</span>{% endif %}</span>
       </a>
     </div>
     {% endif %}

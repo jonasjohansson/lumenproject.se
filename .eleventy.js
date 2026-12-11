@@ -74,6 +74,12 @@ module.exports = function (eleventyConfig) {
   }
   eleventyConfig.addFilter("tc", titleCase);
 
+  // credits: one per line in the CMS, one run-on paragraph on the page, each
+  // line closed with a full stop unless it already ends in punctuation
+  eleventyConfig.addFilter("runOn", (raw) =>
+    String(raw || "").split(/\n+/).map((l) => l.trim()).filter(Boolean)
+      .map((l) => (/[.!?]$/.test(l) ? l : l + ".")).join(" "));
+
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
   // Render a free-text event description into tidy HTML: drop the "///" / "//"

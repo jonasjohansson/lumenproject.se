@@ -128,10 +128,8 @@ a:hover { color: var(--ink); }
 html.is-past-hero .topfade--hero { opacity: 1; }
 /* ...and past the hero the header is over paper, so the hard white goes back to
    the page ink */
-html.is-past-hero .site-nav--hero a,
-html.is-past-hero .site-nav__home--hero { color: var(--ink); }
-html.is-past-hero .site-nav--hero a:hover,
-html.is-past-hero .site-nav__home--hero:hover { color: var(--accent-ink); opacity: 1; }
+html.is-past-hero .site-nav--hero a { color: var(--ink); }
+html.is-past-hero .site-nav--hero a:hover { color: var(--accent-ink); opacity: 1; }
 
 /* — Chrome: fixed corner controls (no header/footer) ——————————— */
 .chrome {
@@ -160,10 +158,9 @@ html.is-past-hero .site-nav__home--hero:hover { color: var(--accent-ink); opacit
   white-space: nowrap; color: var(--ink);
 }
 .site-nav__home:hover { color: var(--accent-ink); }
-.site-nav__home--hero, .site-nav__home--hero:hover { color: #fff; }
 
 .site-nav {
-  --nav-logo-clear: 0px;  /* no home link on the home page → align straight to gutter */
+  --nav-logo-clear: 0px;  /* no home link on hero pages → align straight to gutter */
   position: fixed; z-index: 50; top: clamp(0.8rem, 2vw, 1.3rem);
   /* align links to the content gutter; never let them crowd the home link */
   left: max(calc(var(--pad) + var(--nav-logo-clear)), calc((100vw - var(--maxw)) / 2 + var(--pad)));
@@ -183,8 +180,12 @@ html.is-past-hero .site-nav__home--hero:hover { color: var(--accent-ink); opacit
 .site-nav--hero a { color: #fff; }
 .site-nav--hero a:hover { color: #fff; opacity: 0.75; }
 /* current page — underline the matching nav item (replaces the page heading) */
-.site-nav a[aria-current="page"] {
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+.site-nav a[aria-current="page"],
+.site-nav a[aria-current="page"]:hover,
+html.is-past-hero .site-nav--hero a[aria-current="page"] {
+  /* current page: the accent fill, the same height as the newsletter pill */
+  display: inline-flex; align-items: center; height: 28px; padding: 0 0.85em; margin-block: 0;
+  background: var(--accent); color: var(--on-accent); border-radius: var(--pill); opacity: 1;
 }
 
 /* — Layout ————————————————————————————————————————————————— */
@@ -252,16 +253,18 @@ html.is-past-hero .site-nav__home--hero:hover { color: var(--accent-ink); opacit
   color: color-mix(in srgb, var(--hhero-ink) 88%, transparent); text-wrap: balance;
 }
 .hero__scrolls { margin-top: var(--space-md); display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: center; }
-/* wide screens: the upcoming event sits in its own column, right of the wordmark + tagline */
-@media (min-width: 900px) {
+/* from tablet width up, the upcoming event sits in its own column, right of the
+   wordmark + tagline; its card narrows with the screen (text wraps) so the
+   wordmark keeps room, measured without overflow from 700 px */
+@media (min-width: 700px) {
   .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-lg); }
   .hero__inner > :not(.hero__scrolls) { grid-column: 1; }
   .hero__scrolls { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 0; }
+  .hero__scrolls .nextev { max-width: clamp(20rem, 36vw, 34rem); }
 }
 
 .nextev {
-  --nextev-py: 1.3rem; --nextev-px: 1.6rem;
-  display: grid; gap: 0.4rem; padding: var(--nextev-py) var(--nextev-px); max-width: min(34rem, 100%); min-width: 0;
+  display: grid; gap: 0.4rem; padding: 1.3rem 1.6rem; max-width: min(34rem, 100%); min-width: 0;
   color: var(--hhero-ink); text-decoration: none;
   background: color-mix(in srgb, var(--hhero-ink) 8%, transparent);
   border: 1px solid color-mix(in srgb, var(--hhero-ink) 28%, transparent); border-radius: var(--radius);
@@ -269,17 +272,9 @@ html.is-past-hero .site-nav__home--hero:hover { color: var(--accent-ink); opacit
 }
 .nextev:hover { background: color-mix(in srgb, var(--hhero-ink) 14%, transparent); border-color: color-mix(in srgb, var(--hhero-ink) 55%, transparent); }
 .nextev .k { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: 0.95rem; color: color-mix(in srgb, var(--hhero-ink) 70%, transparent); }
-.nextev__t { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); line-height: 1.2; }
+.nextev__t { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); line-height: 1.2; text-wrap: balance; }
 .nextev__m { font-size: 1.05rem; color: color-mix(in srgb, var(--hhero-ink) 75%, transparent); }
-/* with artwork: the video (or poster) runs edge to edge across the card's top. The card
-   gets a set width (the row's on phones, 28rem in the wide layout's own column), so the
-   1920 px video never sizes the hero's grid */
-.nextev--media { width: 100%; overflow: hidden; }
-@media (min-width: 900px) { .nextev--media { width: 28rem; } }
-.nextev__media {
-  width: calc(100% + 2 * var(--nextev-px)); min-width: 0; max-width: none; aspect-ratio: 16 / 9; object-fit: cover;
-  margin: calc(-1 * var(--nextev-py)) calc(-1 * var(--nextev-px)) var(--space-2xs);
-}
+.nextev__m span { white-space: nowrap; }   /* the date and the venue each stay whole */
 
 /* — Manifest ———————————————————————————————————————————————— */
 .manifest {
@@ -438,7 +433,6 @@ html.is-past-hero .site-nav__home--hero:hover { color: var(--accent-ink); opacit
       rgba(7, 8, 13, 0.38) 82%, rgba(7, 8, 13, 0.18) 90%, rgba(7, 8, 13, 0) 97%);
 }
 .ev-hero__inner { width: 100%; max-width: var(--maxw); margin-inline: auto; padding: 0 var(--pad) clamp(3.5rem, 11vw, 7rem); }
-.ev-hero__badge { margin-bottom: var(--space-xs); }   /* uses .badge */
 .ev-hero__date { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--hero-ink); opacity: 0.85; font-size: 0.95rem; }
 .ev-hero__title {
   font-family: var(--font-display); font-weight: 700; text-transform: uppercase; color: var(--hero-ink);

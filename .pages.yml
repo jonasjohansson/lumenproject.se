@@ -79,7 +79,7 @@ content:
         fields:
           - { name: name, label: Artist / act, type: string, required: true }
           - { name: url, label: Link, type: string, pattern: '^$|^https?://' }
-      - { name: credits, label: Credits & support, type: text, description: "Collaborations, funders and thanks — e.g. “In collaboration with X” / “With support from Kulturrådet and Stockholms Stad”. One per line. Shown at the foot of the event." }
+      - { name: credits, label: Credits & support, type: text, description: "Collaborations, funders and thanks — e.g. “In collaboration with X” / “With support from Kulturrådet and Stockholms Stad”. One per line; on the page they run on as sentences, each closed with a full stop. Shown at the foot of the event." }
       - { name: about, label: About (override), type: text, description: "Leave blank to show the standard Lumen Project blurb (set in Site settings → Event About blurb). Fill in only to override it for this event." }
       - { name: description, label: More info / body, type: text, description: "Optional notes about this event. Performances, credits and the About blurb have their own fields above — leave this as “More info TBA” for events not yet announced. ALL-CAPS lines become headings; link lines are removed." }
 

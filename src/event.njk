@@ -22,7 +22,6 @@ eleventyComputed:
     {% if ev.Video %}<video class="ev-hero__img" muted loop playsinline preload="none"{% if ev.LeadURL %} poster="{{ ev.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ev.Video | img }}" type="video/mp4" /></video>
     {% elif ev.LeadURL %}<img class="ev-hero__img" src="{{ ev.LeadURL | img }}" alt="{{ ev.Title }}{% if ev.isUpcoming %} poster{% endif %}" fetchpriority="high" decoding="async" />{% endif %}
     <div class="ev-hero__inner">
-      {% if ev.isUpcoming %}<span class="badge ev-hero__badge">Upcoming</span>{% endif %}
       {% if ev.Date %}<p class="ev-hero__date"><time datetime="{{ ev.Date }}">{{ ev.Date | eventDate }}</time></p>{% endif %}
       <h1 class="ev-hero__title">{{ ev.Title }}</h1>
     </div>
@@ -55,7 +54,7 @@ eleventyComputed:
           <div class="prose">{{ aboutText | eventBody | safe }}</div>
         </section>
         {% endif %}
-        {% if ev.Credits %}<div class="ev-credits prose">{{ ev.Credits | eventBody | safe }}</div>{% endif %}
+        {% if ev.Credits %}<div class="ev-credits prose">{{ ev.Credits | runOn | eventBody | safe }}</div>{% endif %}
       </div>
     </div>
 

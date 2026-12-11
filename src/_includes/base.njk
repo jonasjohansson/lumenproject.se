@@ -65,10 +65,11 @@
   {% if current != 'home' %}<div class="topfade{% if hasHero %} topfade--hero{% endif %}" aria-hidden="true"></div>{% endif %}
 
   {# header: the wordmark/home link pins to the far-left image edge; the section
-     links align to the content gutter. On the home page the hero already carries
-     the big wordmark, so the small logo is omitted there. #}
-  {% if current != 'home' %}<a class="site-nav__home{% if hasHero %} site-nav__home--hero{% endif %}" href="/">Lumen Project</a>{% endif %}
-  <nav class="site-nav{% if current == 'home' or hasHero %} site-nav--hero{% endif %}{% if current != 'home' %} site-nav--withlogo{% endif %}" aria-label="Sections">
+     links align to the content gutter. Hero pages (home, events) keep the image
+     clear: no small logo and no round social buttons, only the section links. #}
+  {% set bare = current == 'home' or hasHero %}
+  {% if not bare %}<a class="site-nav__home" href="/">Lumen Project</a>{% endif %}
+  <nav class="site-nav{% if bare %} site-nav--hero{% else %} site-nav--withlogo{% endif %}" aria-label="Sections">
     <a href="/events/"{% if current == 'events' %} aria-current="page"{% endif %}>Events</a>
     <a href="/interviews/"{% if current == 'interviews' %} aria-current="page"{% endif %}>Interviews</a>
     <a href="/gallery/"{% if current == 'gallery' %} aria-current="page"{% endif %}>Gallery</a>
@@ -76,9 +77,9 @@
     {% if current == 'home' and lumen.settings.mailing_url %}<a class="badge badge--cta site-nav__newsletter" href="{{ lumen.settings.mailing_url }}" target="_blank" rel="noopener">Newsletter <span class="badge__arrow" aria-hidden="true">&rarr;</span></a>{% endif %}
   </nav>
 
-  {# minimal floating cluster: active socials (not on the home page, where the
-     hero stays clear; Instagram and Facebook are also under Stay in touch) #}
-  {% if current != 'home' %}
+  {# minimal floating cluster: active socials (not on hero pages; Instagram and
+     Facebook are also under Stay in touch on About) #}
+  {% if not bare %}
   <div class="chrome">
     <a class="chrome__ic" href="{{ lumen.settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.7 0 3 0 4.1.1 1 0 1.7.2 2.3.4.6.2 1.1.5 1.6 1 .5.5.8 1 1 1.6.2.6.4 1.3.4 2.3.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c0 1-.2 1.7-.4 2.3-.2.6-.5 1.1-1 1.6-.5.5-1 .8-1.6 1-.6.2-1.3.4-2.3.4-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1 0-1.7-.2-2.3-.4-.6-.2-1.1-.5-1.6-1-.5-.5-.8-1-1-1.6-.2-.6-.4-1.3-.4-2.3C2 15 2 14.7 2 12s0-3 .1-4.1c0-1 .2-1.7.4-2.3.2-.6.5-1.1 1-1.6.5-.5 1-.8 1.6-1 .6-.2 1.3-.4 2.3-.4C9 2 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.4 5.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg></a>
     <a class="chrome__ic" href="{{ lumen.settings.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.8h-2.7V9.4c0-.8.2-1.4 1.4-1.4h1.5V5.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.2V14h2.3v7h3z"/></svg></a>
