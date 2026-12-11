@@ -43,8 +43,7 @@
   --maxw:      1320px;
 
   /* — Shape ——————————————————————————————————————————————— */
-  --radius:    10px;     /* every box: cards, photos, panels */
-  --pill:      999px;    /* badges, buttons and the round icon buttons */
+  --radius:    10px;     /* the one corner radius: cards, photos, badges, the current menu item */
   --border:    1px solid var(--line);
 
   /* — Colour: defaults = night (also the no-JS fallback) ——————— */
@@ -145,6 +144,9 @@ html.is-past-hero .site-nav--hero a:hover { color: var(--accent-ink); opacity: 1
   line-height: 1; white-space: nowrap;
 }
 .site-nav a { color: var(--ink); }
+/* the newsletter link is an envelope, sized to the menu's letters */
+.site-nav__newsletter { display: flex; align-items: center; }
+.site-nav__newsletter svg { width: 1.4em; height: 1.4em; fill: currentColor; display: block; }
 .site-nav a:hover { color: var(--accent-ink); }
 /* over a (dark-scrimmed) hero, stay white */
 .site-nav--hero a { color: #fff; }
@@ -156,8 +158,8 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
   /* current page: the accent fill, 28 px tall in the 34 px menu row. The
      fill reaches into the gaps (padding cancelled by a negative margin), so the
      links keep the same positions whichever one is current */
-  display: inline-flex; align-items: center; height: 28px; padding: 0 0.65em; margin: 0 -0.65em;
-  background: var(--accent); color: var(--on-accent); border-radius: var(--pill); opacity: 1;
+  display: inline-flex; align-items: center; height: 28px; padding: 0 0.5em; margin: 0 -0.5em;
+  background: var(--accent); color: var(--on-accent); border-radius: var(--radius); opacity: 1;
 }
 
 /* — Layout ————————————————————————————————————————————————— */
@@ -289,11 +291,11 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 .card:hover .card__title { color: var(--accent-ink); }
 .card__meta { color: var(--ink-dim); font-size: 0.82rem; margin-top: var(--space-3xs); }
 
-/* badge / pill shared by featured + event hero + upcoming markers */
+/* badge: the Upcoming marker in the events list and the Tickets button */
 .badge {
   display: inline-block; background: var(--accent); color: var(--on-accent);
   font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide);
-  font-size: 0.74rem; font-weight: 700; padding: 0.4em 0.85em; border-radius: var(--pill);
+  font-size: 0.74rem; font-weight: 700; padding: 0.4em 0.85em; border-radius: var(--radius);
 }
 .featured .badge { position: absolute; top: var(--space-sm); left: var(--space-sm); }
 
@@ -496,18 +498,16 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 @media (max-width: 680px) {
   .page { padding-top: 6rem; }
 }
-/* narrow phones: the home page's links and its newsletter link don't fit one
-   line (measured: they do from about 405 px), so the newsletter link drops to a
-   second row and the hero's top padding clears both rows */
-@media (max-width: 420px) {
-  :root { --row2: calc(clamp(0.8rem, 2vw, 1.3rem) + 48px); }
-  .site-nav .site-nav__newsletter { position: fixed; top: var(--row2); left: var(--pad); height: 34px; display: flex; align-items: center; margin-block: 0; padding-block: 0; }
-  .hero { padding-top: calc(var(--row2) + 4rem); }
 }
 @media (max-width: 600px) {
   .site-nav { gap: 0.9rem; font-size: 0.74rem; }
   /* roomier tap targets on touch (hit area grows without shifting the layout) */
   .site-nav a { padding-block: 0.5rem; margin-block: -0.5rem; }
+}
+/* the narrowest phones: the six menu items fit one row with smaller letters
+   and gaps (measured at 320 px) */
+@media (max-width: 350px) {
+  .site-nav { gap: 0.7rem; font-size: 0.64rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
