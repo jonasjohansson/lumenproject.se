@@ -9,6 +9,10 @@
       <dd><a href="mailto:{{ lumen.settings.press_email }}">{{ lumen.settings.press_email }}</a></dd>{% endif %}
       {% if lumen.settings.booking_email %}<dt>Booking</dt>
       <dd><a href="mailto:{{ lumen.settings.booking_email }}">{{ lumen.settings.booking_email }}</a></dd>{% endif %}
+      {% if lumen.settings.instagram %}<dt>Instagram</dt>
+      <dd><a href="{{ lumen.settings.instagram }}" target="_blank" rel="noopener">@{{ lumen.settings.instagram | replace(r/^https?:\/\/(www\.)?instagram\.com\//, "") | replace(r/\/+$/, "") }}</a></dd>{% endif %}
+      {% if lumen.settings.facebook %}<dt>Facebook</dt>
+      <dd><a href="{{ lumen.settings.facebook }}" target="_blank" rel="noopener">{{ lumen.settings.facebook | replace(r/^https?:\/\/(www\.)?/, "") | replace(r/\/+$/, "") }}</a></dd>{% endif %}
     </dl>
     {% if lumen.settings.org_number %}<p class="prose">Lumen Project, {{ lumen.settings.legal_form }}<br>Org. no. {{ lumen.settings.org_number }}</p>{% endif %}
     <p class="prose">
