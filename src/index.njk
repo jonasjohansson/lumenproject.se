@@ -8,26 +8,14 @@ eleventyComputed:
 ---
 {% set ne = lumen.nextEvent %}
 {# the hero leads with the upcoming event's artwork (its video loop, or its poster);
-   with no upcoming artwork it shows the hall photographs, one per day / night phase #}
+   with no upcoming artwork it shows a photograph of Eric Ericsonhallen #}
 {% set heroArt = ne and (ne.Video or ne.LeadURL) %}
 <section class="hero{% if heroArt %} hero--art{% endif %}">
   {% if heroArt %}
   {% if ne.Video %}<video class="hero__img hero__art" muted loop playsinline preload="none"{% if ne.LeadURL %} poster="{{ ne.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ne.Video | img }}" type="video/mp4" /></video>
   {% else %}<img class="hero__img hero__art" src="{{ ne.LeadURL | img }}" alt="" fetchpriority="high" decoding="async" />{% endif %}
   {% else %}
-  {# only the active phase's image loads (the clock sets the phase before paint) #}
-  <img class="hero__img hero__img--day" data-srcset="/assets/img/photos/olga-androsova-lumenproject-hero-day-sm.jpg 1100w, /assets/img/photos/olga-androsova-lumenproject-hero-day.jpg 2200w" data-src="/assets/img/photos/olga-androsova-lumenproject-hero-day.jpg" sizes="100vw" alt="Eric Ericsonhallen during Lumen Project, sunbeams through the windows over the audience lying on the floor around the musicians, photographed by Olga Androsova" decoding="async" />
-  <img class="hero__img hero__img--night" data-srcset="/assets/img/photos/olga-androsova-lumenproject-hero-night-sm.jpg 1100w, /assets/img/photos/olga-androsova-lumenproject-hero-night.jpg 2200w" data-src="/assets/img/photos/olga-androsova-lumenproject-hero-night.jpg" sizes="100vw" alt="" aria-hidden="true" decoding="async" />
-  <script>
-    (function () {
-      var t = document.documentElement.dataset.theme || "night";
-      var imgs = [].slice.call(document.querySelectorAll(".hero__img"));
-      function load(i) { if (!i || i.src) return; if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; }
-      var active = document.querySelector(".hero__img--" + t) || imgs[0];
-      if (active) active.setAttribute("fetchpriority", "high");
-      load(active);
-    })();
-  </script>
+  <img class="hero__img" srcset="/assets/img/photos/olga-androsova-lumenproject-hero-night-sm.jpg 1100w, /assets/img/photos/olga-androsova-lumenproject-hero-night.jpg 2200w" src="/assets/img/photos/olga-androsova-lumenproject-hero-night.jpg" sizes="100vw" alt="Eric Ericsonhallen during Lumen Project in blue light, a beam across the dome over the audience lying on the floor around the musicians, photographed by Olga Androsova" fetchpriority="high" decoding="async" />
   {% endif %}
   <div class="hero__inner">
     <h1 class="wordmark">Lumen<span class="l2">Project</span></h1>

@@ -4,26 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  {# Time-of-day theme — the single source of truth for theming. The visitor's
-     clock picks it (there is no toggle); ?theme=day|night overrides it for
-     checking a page. It runs before paint (inline, here) to avoid a flash of the
-     wrong theme. Themes: day · night. #}
-  <script>
-    (function () {
-      var root = document.documentElement, f = "";
-      try {
-        f = new URLSearchParams(location.search).get("theme");
-        localStorage.removeItem("lumen-theme");   // a choice saved by the old toggle
-      } catch (e) {}
-      var h = new Date().getHours();
-      root.dataset.theme = (f === "day" || f === "night") ? f : (h >= 6 && h < 18) ? "day" : "night";
-    })();
-  </script>
-
   {# Once a hero page is scrolled past its hero, the fixed nav sits over plain page
      background instead of the hero's dark scrim — so raise the scrim and let the
-     links go back to --ink, which on the day theme they must (they are hard white
-     over a hero, and white on pale paper is unreadable). #}
+     links go back to --ink. #}
   <script>
     addEventListener("DOMContentLoaded", function () {
       var hero = document.querySelector(".ev-hero, .hero");
