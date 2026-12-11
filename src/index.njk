@@ -6,11 +6,18 @@ permalink: /
 eleventyComputed:
   description: "{{ lumen.settings.home_description }}"
 ---
-<section class="hero">
-  {# only the active phase's image loads first (LCP); the other loads after
-     window load so it's ready to swap in on a theme toggle #}
-  <img class="hero__img hero__img--day" data-srcset="/assets/img/photos/rose-hallgren-lumenproject-hero-day-sm.jpg 1100w, /assets/img/photos/rose-hallgren-lumenproject-hero-day.jpg 2048w" data-src="/assets/img/photos/rose-hallgren-lumenproject-hero-day.jpg" sizes="100vw" alt="The Great Hall at Nordiska museet in amber and pink light during Lumen Project, 15 November 2026, photographed by Rose Hallgren" decoding="async" />
-  <img class="hero__img hero__img--night" data-srcset="/assets/img/photos/rose-hallgren-lumenproject-hero-night-sm.jpg 1100w, /assets/img/photos/rose-hallgren-lumenproject-hero-night.jpg 2048w" data-src="/assets/img/photos/rose-hallgren-lumenproject-hero-night.jpg" sizes="100vw" alt="" aria-hidden="true" decoding="async" />
+{% set ne = lumen.nextEvent %}
+{# the hero leads with the upcoming event's artwork (its video loop, or its poster);
+   with no upcoming artwork it shows the hall photographs, one per day / night phase #}
+{% set heroArt = ne and (ne.Video or ne.LeadURL) %}
+<section class="hero{% if heroArt %} hero--art{% endif %}">
+  {% if heroArt %}
+  {% if ne.Video %}<video class="hero__img hero__art" muted loop playsinline preload="none"{% if ne.LeadURL %} poster="{{ ne.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ne.Video | img }}" type="video/mp4" /></video>
+  {% else %}<img class="hero__img hero__art" src="{{ ne.LeadURL | img }}" alt="" fetchpriority="high" decoding="async" />{% endif %}
+  {% else %}
+  {# only the active phase's image loads (the clock sets the phase before paint) #}
+  <img class="hero__img hero__img--day" data-srcset="/assets/img/photos/olga-androsova-lumenproject-hero-day-sm.jpg 1100w, /assets/img/photos/olga-androsova-lumenproject-hero-day.jpg 2200w" data-src="/assets/img/photos/olga-androsova-lumenproject-hero-day.jpg" sizes="100vw" alt="Eric Ericsonhallen during Lumen Project, sunbeams through the windows over the audience lying on the floor around the musicians, photographed by Olga Androsova" decoding="async" />
+  <img class="hero__img hero__img--night" data-srcset="/assets/img/photos/olga-androsova-lumenproject-hero-night-sm.jpg 1100w, /assets/img/photos/olga-androsova-lumenproject-hero-night.jpg 2200w" data-src="/assets/img/photos/olga-androsova-lumenproject-hero-night.jpg" sizes="100vw" alt="" aria-hidden="true" decoding="async" />
   <script>
     (function () {
       var t = document.documentElement.dataset.theme || "night";
@@ -19,22 +26,23 @@ eleventyComputed:
       var active = document.querySelector(".hero__img--" + t) || imgs[0];
       if (active) active.setAttribute("fetchpriority", "high");
       load(active);
-      addEventListener("load", function () { imgs.forEach(load); });
     })();
   </script>
+  {% endif %}
   <div class="hero__inner">
     <h1 class="wordmark">Lumen<span class="l2">Project</span></h1>
     <p class="hero__tag">{{ lumen.settings.tagline }}</p>
 
-    {% if lumen.nextEvent %}
+    {% if ne %}
     <div class="hero__scrolls">
-      {% set ne = lumen.nextEvent %}
-      <a class="nextev{% if ne.Video or ne.LeadURL %} nextev--media{% endif %}" href="{{ ne.url }}">
-        {% if ne.Video %}<video class="nextev__media" muted loop playsinline preload="none"{% if ne.LeadURL %} poster="{{ ne.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ne.Video | img }}" type="video/mp4" /></video>
-        {% elif ne.LeadURL %}<img class="nextev__media" src="{{ ne.LeadURL | img }}" alt="" decoding="async" />{% endif %}
+      {# the card carries the artwork only when the hero doesn't already #}
+      {% set cardArt = not heroArt and (ne.Video or ne.LeadURL) %}
+      <a class="nextev{% if cardArt %} nextev--media{% endif %}" href="{{ ne.url }}">
+        {% if cardArt and ne.Video %}<video class="nextev__media" muted loop playsinline preload="none"{% if ne.LeadURL %} poster="{{ ne.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ne.Video | img }}" type="video/mp4" /></video>
+        {% elif cardArt %}<img class="nextev__media" src="{{ ne.LeadURL | img }}" alt="" decoding="async" />{% endif %}
         <span class="k">Upcoming</span>
-        <span class="nextev__t">{{ lumen.nextEvent.Title }}</span>
-        <span class="nextev__m">{{ lumen.nextEvent.Date | eventDate }}{% if lumen.nextEvent.Venue %} &middot; {{ lumen.nextEvent.Venue }}{% endif %}</span>
+        <span class="nextev__t">{{ ne.Title }}</span>
+        <span class="nextev__m">{{ ne.Date | eventDate }}{% if ne.Venue %} &middot; {{ ne.Venue }}{% endif %}</span>
       </a>
     </div>
     {% endif %}
