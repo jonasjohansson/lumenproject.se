@@ -31,7 +31,7 @@ eleventyComputed:
     <div class="ev-body">
       <aside class="ev-facts">
         {# Tickets first, so it is seen at a glance #}
-        {% if ev.isUpcoming and ev.TicketURL %}<a class="badge ev-cta" href="{{ ev.TicketURL }}" target="_blank" rel="noopener">Tickets &rarr;</a>{% endif %}
+        {% if ev.isUpcoming and ev.TicketURL %}<a class="badge ev-cta" href="{{ ev.TicketURL }}" target="_blank" rel="noopener"{% if ev.TicketsFrom %} data-on-sale="{{ ev.TicketsFrom }}"{% if not ev.ticketsOnSale %} hidden{% endif %}{% endif %}>Tickets &rarr;</a>{% endif %}
         {% if ev.Date %}<div class="fact"><p class="fact__k">Date</p><p class="fact__v"><time datetime="{{ ev.Date }}">{{ ev.Date | eventDate }}</time></p></div>{% endif %}
         {% if ev.Time %}<div class="fact"><p class="fact__k">Time</p><p class="fact__v">{{ ev.Time }}</p></div>{% endif %}
         {% if ev.Venue %}<div class="fact"><p class="fact__k">Venue</p><p class="fact__v">{{ ev.Venue }}</p></div>{% endif %}
@@ -81,7 +81,7 @@ eleventyComputed:
   {% if ev.LeadURL %}"image": [{{ (ev.LeadURL | absImg) | dump | safe }}],{% endif %}
   {% if ev.Description %}"description": {{ ev.excerpt | dump | safe }},{% endif %}
   {% if ev.lineup.length %}"performer": [{% for p in ev.lineup %}{ "@type": "PerformingGroup", "name": {{ p | dump | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],{% endif %}
-  {% if ev.TicketURL or ev.priceNum or ev.isFree %}"offers": { "@type": "Offer", "availability": "https://schema.org/InStock"{% if ev.TicketURL %}, "url": {{ ev.TicketURL | dump | safe }}{% endif %}{% if ev.isFree %}, "price": "0", "priceCurrency": "SEK"{% elif ev.priceNum %}, "price": {{ ev.priceNum | dump | safe }}, "priceCurrency": "SEK"{% endif %} },{% endif %}
+  {% if ev.TicketURL or ev.priceNum or ev.isFree %}"offers": { "@type": "Offer", "availability": "https://schema.org/InStock"{% if ev.TicketURL %}, "url": {{ ev.TicketURL | dump | safe }}{% endif %}{% if ev.TicketsFrom %}, "validFrom": {{ ev.TicketsFrom | dump | safe }}{% endif %}{% if ev.isFree %}, "price": "0", "priceCurrency": "SEK"{% elif ev.priceNum %}, "price": {{ ev.priceNum | dump | safe }}, "priceCurrency": "SEK"{% endif %} },{% endif %}
   "organizer": { "@type": "Organization", "name": "Lumen Project", "url": {{ site.url | dump | safe }}, "sameAs": [{{ lumen.settings.instagram | dump | safe }}, {{ lumen.settings.facebook | dump | safe }}, {{ lumen.settings.youtube | dump | safe }}] }
 }
 </script>

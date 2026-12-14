@@ -80,6 +80,17 @@
     {{ content | safe }}
   </main>
 
+  {# Tickets links with an "on sale from" date: shown from that date in
+     Stockholm, hidden before it, checked in the visitor's browser #}
+  <script>
+    (function () {
+      var today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
+      [].forEach.call(document.querySelectorAll("[data-on-sale]"), function (a) {
+        a.hidden = a.getAttribute("data-on-sale") > today;
+      });
+    })();
+  </script>
+
   {# event video loops (event hero, home card) are muted and carry no audio track;
      they start here rather than by autoplay, so they hold still on the poster for
      visitors who turn off motion and when a browser refuses to play #}

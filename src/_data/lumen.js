@@ -186,10 +186,12 @@ module.exports = function () {
     const ogShare = lr >= 1.4 && lr <= 2.2 && leadDims.width >= 600 ? lead : "";
     return {
       ...e,
-      // a ticket link with a later "on sale from" date stays out of the build
-      // (button, structured data, interview pages) until the nightly rebuild
-      // on that Stockholm date
-      TicketURL: e.TicketsFrom && e.TicketsFrom > today ? "" : e.TicketURL,
+      // a ticket link with an "on sale from" date is always built; its buttons
+      // carry data-on-sale and stay hidden until that Stockholm date, when the
+      // script in base.njk shows them (no rebuild needed). ticketsOnSale is the
+      // state at build time, so the button is already visible without script
+      // once a build runs on or after that date
+      ticketsOnSale: !e.TicketsFrom || e.TicketsFrom <= today,
       url: `/events/${e.slug}/`,
       datedUrl: dated ? `/events/${e.Date.replace(/-/g, "/")}/${e.slug}/` : "",
       rootUrl: `/${e.slug}/`,
@@ -291,7 +293,7 @@ module.exports = function () {
       dims,
       // same landscape-card rule as event posters (see ogShare above)
       ogShare: ratio >= 1.4 && ratio <= 2.2 && dims.width >= 600 ? image : "",
-      event: ev ? { url: ev.url, Title: ev.Title, Date: ev.Date, meta: ev.meta, isUpcoming: ev.isUpcoming, TicketURL: ev.TicketURL } : null,
+      event: ev ? { url: ev.url, Title: ev.Title, Date: ev.Date, meta: ev.meta, isUpcoming: ev.isUpcoming, TicketURL: ev.TicketURL, TicketsFrom: ev.TicketsFrom, ticketsOnSale: ev.ticketsOnSale } : null,
       slug,
       url: `/interviews/${slug}/`,
     };

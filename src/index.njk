@@ -29,7 +29,7 @@ eleventyComputed:
         <span class="k">Upcoming</span>
         <a class="nextev__t" href="{{ ne.url }}">{{ ne.Title }}</a>
         <span class="nextev__m"><span>{{ ne.Date | eventDate }}</span>{% if ne.Venue %}<span>{{ ne.Venue }}</span>{% endif %}</span>
-        {% if ne.TicketURL %}<a class="badge nextev__tickets" href="{{ ne.TicketURL }}" target="_blank" rel="noopener">Tickets &rarr;</a>{% endif %}
+        {% if ne.TicketURL %}<a class="badge nextev__tickets" href="{{ ne.TicketURL }}" target="_blank" rel="noopener"{% if ne.TicketsFrom %} data-on-sale="{{ ne.TicketsFrom }}"{% if not ne.ticketsOnSale %} hidden{% endif %}{% endif %}>Tickets &rarr;</a>{% endif %}
       </div>
     </div>
     {% endif %}
