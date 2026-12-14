@@ -554,7 +554,8 @@ video.ev-hero__img { width: 125%; }
 .ev-cast a:hover { text-decoration-color: var(--ink); }
 /* Tickets outside cover pages use the standard badge. */
 .iv-event .ev-cta { margin-top: var(--space-md); padding: 0.8em 1.4em; }
-a.badge:hover { background: var(--paper); color: var(--ink); }
+/* Tickets hover: dark with light text, the button's colour kept as its edge so it stays visible on the dark page */
+a.badge:hover { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .cover-page .badge {
   display: flex; align-items: center; justify-content: center;
   align-self: center; justify-self: stretch; min-height: 54px; padding: 0 26px;
@@ -562,7 +563,7 @@ a.badge:hover { background: var(--paper); color: var(--ink); }
   font: 600 18px/1.2 var(--font-body); text-transform: none; letter-spacing: 0;
   word-spacing: 1em; white-space: nowrap;
 }
-.cover-page .badge:hover { background: var(--ink); }
+.cover-page .badge:hover { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px #edd58d; }
 @media (min-width: 761px) and (max-width: 1099px) {
   .nextev .badge { padding-inline: 17px; word-spacing: 0.3em; }
   .ev-facts .badge { font-size: 16px; word-spacing: 0.35em; padding-inline: 16px; min-height: 48px; }
