@@ -253,6 +253,10 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 .nextev { grid-template-columns: minmax(0, 1fr) auto; }
 .nextev > :not(.k):not(.nextev__tickets) { grid-column: 1 / -1; }
 .nextev__tickets { grid-column: 2; grid-row: 1; align-self: center; position: relative; z-index: 1; margin-block: -0.3em; }
+/* while the card sits under the wordmark (below 700 px), Tickets goes under the date and venue */
+@media (max-width: 699px) {
+  .nextev__tickets { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin: 0.6rem 0 0; }
+}
 
 /* — Manifest ———————————————————————————————————————————————— */
 .manifest {
@@ -507,26 +511,21 @@ a.badge:hover { background: var(--paper); color: var(--ink); }
 @media (max-width: 680px) {
   .page { padding-top: 6rem; }
 }
-/* phones: Lumen on the first row, the sections and Newsletter on a second row
-   under it. Two fixed 34 px rows, so the rows don't move with the current item;
-   the scrim and the flat pages' top padding clear both rows */
+/* phones: the menu is one column in larger letters, Lumen first and each
+   section under the one before, in 32 px rows (the tap height). Six rows would
+   cover a quarter of the screen if the menu stayed fixed, so on phones it sits
+   at the top of the page and scrolls away, and the header scrim is off; pages
+   and heroes start below the six rows */
 @media (max-width: 600px) {
   .site-nav {
-    display: grid; grid-template-rows: 34px 34px; justify-content: start;
-    height: auto; gap: 0 0.9rem; font-size: 0.74rem;
+    position: absolute;
+    display: grid; grid-auto-rows: 32px; align-items: center; justify-items: start;
+    height: auto; gap: 0; font-size: 1rem;
   }
-  .site-nav a { grid-row: 2; justify-self: start; }
-  .site-nav a:first-child { grid-row: 1; grid-column: 1; }
-  /* roomier tap targets on touch (hit area grows without shifting the layout) */
-  .site-nav a { padding-block: 0.5rem; margin-block: -0.5rem; }
-  .topfade { height: 124px; background: linear-gradient(180deg, var(--paper) 0, var(--paper) 86px, transparent 124px); }
-  .page { padding-top: 8rem; }
-  .hero { padding-top: 8rem; }
-}
-/* the narrowest phones: smaller letters and gaps keep the second row on one
-   line (measured at 320 px) */
-@media (max-width: 350px) {
-  .site-nav { gap: 0 0.7rem; font-size: 0.64rem; }
+  .site-nav a { display: inline-flex; align-items: center; height: 32px; }
+  .topfade { display: none; }
+  .page { padding-top: calc(6 * 32px + 3rem); }
+  .hero, .ev-hero { padding-top: calc(6 * 32px + 2rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
