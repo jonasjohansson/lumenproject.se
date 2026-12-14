@@ -144,9 +144,6 @@ html.is-past-hero .site-nav--hero a:hover { color: var(--accent-ink); opacity: 1
   line-height: 1; white-space: nowrap;
 }
 .site-nav a { color: var(--ink); }
-/* the newsletter link is an envelope, sized to the menu's letters */
-.site-nav__newsletter { display: flex; align-items: center; }
-.site-nav__newsletter svg { width: 1.4em; height: 1.4em; fill: currentColor; display: block; }
 .site-nav a:hover { color: var(--accent-ink); }
 /* over a (dark-scrimmed) hero, stay white */
 .site-nav--hero a { color: #fff; }
@@ -238,6 +235,7 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 }
 
 .nextev {
+  position: relative;
   display: grid; gap: 0.4rem; padding: 1.3rem 1.6rem; max-width: min(34rem, 100%); min-width: 0;
   color: var(--hhero-ink); text-decoration: none;
   background: color-mix(in srgb, var(--hhero-ink) 8%, transparent);
@@ -248,7 +246,11 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 .nextev .k { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: 0.95rem; color: color-mix(in srgb, var(--hhero-ink) 70%, transparent); }
 .nextev__t { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); line-height: 1.2; text-wrap: balance; }
 .nextev__m { font-size: 1.05rem; color: color-mix(in srgb, var(--hhero-ink) 75%, transparent); }
-.nextev__m span { white-space: nowrap; }   /* the date and the venue each stay whole */
+.nextev__m { display: grid; }   /* the date, then the venue */
+.nextev__m span { white-space: nowrap; }
+.nextev__t { color: inherit; }
+.nextev__t::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.nextev__tickets { position: relative; z-index: 1; justify-self: start; margin-top: 0.5rem; padding: 0.8em 1.4em; }
 
 /* — Manifest ———————————————————————————————————————————————— */
 .manifest {
@@ -498,16 +500,26 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 @media (max-width: 680px) {
   .page { padding-top: 6rem; }
 }
-}
+/* phones: Lumen on the first row, the sections and Newsletter on a second row
+   under it. Two fixed 34 px rows, so the rows don't move with the current item;
+   the scrim and the flat pages' top padding clear both rows */
 @media (max-width: 600px) {
-  .site-nav { gap: 0.9rem; font-size: 0.74rem; }
+  .site-nav {
+    display: grid; grid-template-rows: 34px 34px; justify-content: start;
+    height: auto; gap: 0 0.9rem; font-size: 0.74rem;
+  }
+  .site-nav a { grid-row: 2; justify-self: start; }
+  .site-nav a:first-child { grid-row: 1; grid-column: 1; }
   /* roomier tap targets on touch (hit area grows without shifting the layout) */
   .site-nav a { padding-block: 0.5rem; margin-block: -0.5rem; }
+  .topfade { height: 124px; background: linear-gradient(180deg, var(--paper) 0, var(--paper) 86px, transparent 124px); }
+  .page { padding-top: 8rem; }
+  .hero { padding-top: 8rem; }
 }
-/* the narrowest phones: the six menu items fit one row with smaller letters
-   and gaps (measured at 320 px) */
+/* the narrowest phones: smaller letters and gaps keep the second row on one
+   line (measured at 320 px) */
 @media (max-width: 350px) {
-  .site-nav { gap: 0.7rem; font-size: 0.64rem; }
+  .site-nav { gap: 0 0.7rem; font-size: 0.64rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
