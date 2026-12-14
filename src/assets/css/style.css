@@ -432,6 +432,7 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 .ev-credits { margin-top: var(--space-lg); color: var(--ink-dim); font-size: var(--fs-base); }
 .ev-credits p + p { margin-top: var(--space-2xs); }
 .ev-cta { margin-top: var(--space-md); padding: 0.8em 1.4em; }   /* uses .badge */
+.ev-facts .ev-cta { margin-top: 0; }   /* the event page leads its facts with it */
 /* a Tickets button hovered: the global a:hover turns its text light, so the fill
    goes dark behind it (on the event page and the home card) */
 a.badge:hover { background: var(--paper); color: var(--ink); }
