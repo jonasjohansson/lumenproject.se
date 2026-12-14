@@ -242,15 +242,19 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
   border: 1px solid color-mix(in srgb, var(--hhero-ink) 28%, transparent); border-radius: var(--radius);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.nextev:hover { background: color-mix(in srgb, var(--hhero-ink) 14%, transparent); border-color: color-mix(in srgb, var(--hhero-ink) 55%, transparent); }
+/* the card lights up for its own link, not while the Tickets button is hovered */
+.nextev:hover:not(:has(.nextev__tickets:hover)) { background: color-mix(in srgb, var(--hhero-ink) 14%, transparent); border-color: color-mix(in srgb, var(--hhero-ink) 55%, transparent); }
 .nextev .k { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: 0.95rem; color: color-mix(in srgb, var(--hhero-ink) 70%, transparent); }
 .nextev__t { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); line-height: 1.2; text-wrap: balance; }
-.nextev__m { font-size: 1.05rem; color: color-mix(in srgb, var(--hhero-ink) 75%, transparent); }
+.nextev__m { font-size: 0.88rem; line-height: 1.35; color: color-mix(in srgb, var(--hhero-ink) 75%, transparent); }
 .nextev__m { display: grid; }   /* the date, then the venue */
 .nextev__m span { white-space: nowrap; }
 .nextev__t { color: inherit; }
 .nextev__t::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.nextev__tickets { position: relative; z-index: 1; justify-self: start; margin-top: 0.5rem; padding: 0.8em 1.4em; }
+/* Tickets in the top right, on the Upcoming line; the title and meta use the full width */
+.nextev { grid-template-columns: minmax(0, 1fr) auto; }
+.nextev > :not(.k):not(.nextev__tickets) { grid-column: 1 / -1; }
+.nextev__tickets { grid-column: 2; grid-row: 1; align-self: center; position: relative; z-index: 1; margin-block: -0.3em; }
 
 /* — Manifest ———————————————————————————————————————————————— */
 .manifest {
@@ -428,7 +432,9 @@ html.is-past-hero .site-nav--hero a[aria-current="page"] {
 .ev-credits { margin-top: var(--space-lg); color: var(--ink-dim); font-size: var(--fs-base); }
 .ev-credits p + p { margin-top: var(--space-2xs); }
 .ev-cta { margin-top: var(--space-md); padding: 0.8em 1.4em; }   /* uses .badge */
-.ev-cta:hover { opacity: 0.85; }
+/* a Tickets button hovered: the global a:hover turns its text light, so the fill
+   goes dark behind it (on the event page and the home card) */
+a.badge:hover { background: var(--paper); color: var(--ink); }
 .backlink { display: inline-block; margin-top: var(--space-xl); font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-size: 0.82rem; }
 
 /* — About ——————————————————————————————————————————————————— */
