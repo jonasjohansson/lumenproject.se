@@ -141,7 +141,7 @@ module.exports = function () {
     const g = matter(fs.readFileSync(path.join(dir, f), "utf8"));
     const d = g.data || {};
     return {
-      Title: (d.title || "").replace(/\s*\/\/+\s*/g, " / ").trim(),
+      Title: (d.title || "").replace(/\s*\/\/+\s*/g, " // ").trim(),   // the "//" as typed in the CMS, evenly spaced
       Date: ymd(d.date),
       Time: d.time || "",
       Venue: d.venue || "",
