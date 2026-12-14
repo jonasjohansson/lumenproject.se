@@ -1,6 +1,5 @@
-/* Accent colour for the whole site, taken from the upcoming event's artwork (the
-   image the home hero leads with), so links, badges and the newsletter pill pick
-   up each new poster by themselves. Among the artwork's light, saturated pixels it
+/* Site links and badges follow the upcoming event's artwork.
+   Among the artwork's light, saturated pixels the filter
    takes the per-channel median, then checks it reads on the dark page and carries
    dark text; when there is no artwork, or no colour passes, it returns "" and the
    white accent in style.css stays. */

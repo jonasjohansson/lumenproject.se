@@ -19,7 +19,14 @@ eleventyComputed:
 <article class="event-detail">
   <header class="ev-hero">
     {# a video loop replaces the still; the still is its poster (see loop script in base.njk) #}
-    {% if ev.Video %}<video class="ev-hero__img" muted loop playsinline preload="none"{% if ev.LeadURL %} poster="{{ ev.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ev.Video | img }}" type="video/mp4" /></video>
+    {% if ev.Video %}
+    <video class="ev-hero__img" muted loop playsinline preload="none"{% if ev.LeadURL %} poster="{{ ev.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ev.Video | img }}" type="video/mp4" /></video>
+    <button class="ev-motion" type="button" aria-label="Play artwork" hidden>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z" />
+        <path class="play" d="M3 1l11 7-11 7z" />
+      </svg>
+    </button>
     {% elif ev.LeadURL %}<img class="ev-hero__img" src="{{ ev.LeadURL | img }}" alt="{{ ev.Title }}{% if ev.isUpcoming %} poster{% endif %}" fetchpriority="high" decoding="async" />{% endif %}
     <div class="ev-hero__inner">
       {% if ev.Date %}<p class="ev-hero__date"><time datetime="{{ ev.Date }}">{{ ev.Date | eventDate }}</time></p>{% endif %}
@@ -27,19 +34,18 @@ eleventyComputed:
     </div>
   </header>
 
-  <div class="wrap ev-page">
-    <div class="ev-body">
-      <aside class="ev-facts">
-        {# Tickets first, so it is seen at a glance #}
-        {% if ev.isUpcoming and ev.TicketURL %}<a class="badge ev-cta" href="{{ ev.TicketURL }}" target="_blank" rel="noopener"{% if ev.TicketsFrom %} data-on-sale="{{ ev.TicketsFrom }}"{% if not ev.ticketsOnSale %} hidden{% endif %}{% endif %}>Tickets &rarr;</a>{% endif %}
-        {% if ev.Date %}<div class="fact"><p class="fact__k">Date</p><p class="fact__v"><time datetime="{{ ev.Date }}">{{ ev.Date | eventDate }}</time></p></div>{% endif %}
-        {% if ev.Time %}<div class="fact"><p class="fact__k">Time</p><p class="fact__v">{{ ev.Time }}</p></div>{% endif %}
-        {% if ev.Venue %}<div class="fact"><p class="fact__k">Venue</p><p class="fact__v">{{ ev.Venue }}</p></div>{% endif %}
-        {% if ev.City %}<div class="fact"><p class="fact__k">City</p><p class="fact__v">{{ ev.City }}</p></div>{% endif %}
-        {% if ev.Price %}<div class="fact"><p class="fact__k">Admission</p><p class="fact__v">{{ ev.Price }}</p></div>{% endif %}
-      </aside>
+  <div class="ev-page">
+    <aside class="ev-facts">
+      {% if ev.isUpcoming and ev.TicketURL %}<a class="badge ev-cta" href="{{ ev.TicketURL }}" target="_blank" rel="noopener"{% if ev.TicketsFrom %} data-on-sale="{{ ev.TicketsFrom }}"{% if not ev.ticketsOnSale %} hidden{% endif %}{% endif %}>Tickets &rarr;</a>{% endif %}
+      {% if ev.Date %}<div class="fact"><p class="fact__k">Date</p><p class="fact__v"><time datetime="{{ ev.Date }}">{{ ev.Date | eventDate }}</time></p></div>{% endif %}
+      {% if ev.Time %}<div class="fact"><p class="fact__k">Time</p><p class="fact__v">{{ ev.Time }}</p></div>{% endif %}
+      {% if ev.Venue %}<div class="fact"><p class="fact__k">Venue</p><p class="fact__v">{{ ev.Venue }}</p></div>{% endif %}
+      {% if ev.City %}<div class="fact"><p class="fact__k">City</p><p class="fact__v">{{ ev.City }}</p></div>{% endif %}
+      {% if ev.Price %}<div class="fact"><p class="fact__k">Admission</p><p class="fact__v">{{ ev.Price }}</p></div>{% endif %}
+    </aside>
 
-      <div class="ev-content">
+    <div class="ev-content">
+      <div>
         {% if ev.hasLineup %}
         <section class="ev-cast-block">
           <h2 class="ev-sub">Performances</h2>
@@ -48,6 +54,8 @@ eleventyComputed:
         {% endif %}
         {% for iv in ev.interviews %}<a class="iv-link" href="{{ iv.url }}">Read the interview: {{ iv.Title }} &rarr;</a>{% endfor %}
         {% if ev.Description %}<div class="prose ev-desc">{{ ev.Description | eventBody | safe }}</div>{% endif %}
+      </div>
+      <div>
         {% set aboutText = ev.AboutOverride or lumen.settings.event_about %}
         {% if aboutText %}
         <section class="ev-about">

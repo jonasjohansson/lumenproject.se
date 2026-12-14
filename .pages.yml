@@ -65,7 +65,7 @@ content:
       - { name: ticketUrl, label: Ticket URL, type: string, pattern: '^$|^https?://' }
       - { name: ticketsFrom, label: Tickets on sale from, type: date, options: { format: yyyy-MM-dd }, description: "Optional. The Tickets button stays hidden until this date (Stockholm time) and shows from midnight that day, no rebuild needed. Leave empty to show it as soon as you save." }
       - { name: image, label: Poster / graphic, type: image, options: { media: events }, description: "Shown at the top of the event page and in link previews" }
-      - { name: video, label: Video loop, type: file, options: { media: videos, extensions: [mp4], maxsize: 5MB }, description: "Optional. A short MP4 loop without sound, under 5 MB (ask Jonas to compress a larger file). It plays muted and on repeat in place of the poster, at the top of the event page and on the home page card. The poster above shows while it loads and for visitors who turn off motion, so upload both." }
+      - { name: video, label: Video loop, type: file, options: { media: videos, extensions: [mp4], maxsize: 5MB }, description: "Optional. A short MP4 loop without sound, under 5 MB (ask Jonas to compress a larger file). It plays muted and on repeat in place of the poster, at the top of the event page. The poster above shows while it loads and for visitors who turn off motion, so upload both." }
       - { name: photo, label: Event photo, type: image, options: { media: photos }, description: "Optional. A past event with no poster leads with this photo instead" }
       - name: lineup
         label: Performances

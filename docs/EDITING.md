@@ -27,8 +27,8 @@ Each event is a form. The important fields:
   previews. A roughly landscape (≈2:1) image previews best when shared; a square
   poster will fall back to the site's default share image.
 - **Video loop** (optional) — a short MP4 without sound that plays muted, on
-  repeat, in place of the poster: at the top of the event page and on the home
-  page card. Keep the poster too; it shows while the video loads and for
+  repeat, in place of the poster: at the top of the event page.
+  Keep the poster too; it shows while the video loads and for
   visitors who turn off motion. The upload limit is 5 MB, so a designer's
   export (often 10 MB or more) needs compressing first; ask Jonas.
 - **Line-up** — add each performer as a row (name + optional link). **Use this**

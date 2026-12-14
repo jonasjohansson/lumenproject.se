@@ -4,21 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  {# Once a hero page is scrolled past its hero, the fixed nav sits over plain page
-     background instead of the hero's dark scrim — so raise the scrim and let the
-     links go back to --ink. #}
-  <script>
-    addEventListener("DOMContentLoaded", function () {
-      var hero = document.querySelector(".ev-hero, .hero");
-      var fade = document.querySelector(".topfade--hero");
-      if (!hero || !fade || !window.IntersectionObserver) return;
-      // the observer's root is inset by the scrim's own height, so the class flips
-      // exactly as the hero's bottom edge passes behind the header band
-      new IntersectionObserver(function (e) {
-        document.documentElement.classList.toggle("is-past-hero", !e[0].isIntersecting);
-      }, { rootMargin: "-" + fade.offsetHeight + "px 0px 0px 0px" }).observe(hero);
-    });
-  </script>
+  {% set cover = current == 'home' or hasHero %}
 
   <title>{{ title or lumen.settings.site_title }}</title>
   <meta name="description" content="{{ description or lumen.settings.tagline }}" />
@@ -44,7 +30,7 @@
   <meta name="twitter:image" content="{{ ogSrc | absImg }}" />
   <meta name="twitter:image:alt" content="{{ ogAlt }}" />
 
-  <meta name="theme-color" content="#0a0b11" />
+  <meta name="theme-color" content="{{ '#100f0e' if cover else '#0a0b11' }}" />
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/img/favicon.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
@@ -52,22 +38,17 @@
   {# DIN 2014 and DIN 2014 Narrow: Adobe Fonts web project "lumen" (kit iat0htw) #}
   <link rel="preconnect" href="https://use.typekit.net" crossorigin />
   <link rel="stylesheet" href="https://use.typekit.net/iat0htw.css" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261214" />
   {# the accent follows the upcoming event's artwork (src/_data/accent.js) #}
   {% if accent.color %}<style>:root { --accent: {{ accent.color }}; --accent-ink: {{ accent.color }}; }</style>{% endif %}
 </head>
-<body>
+<body{% if cover %} class="cover-page"{% endif %}>
 
   <a class="skip" href="#main">Skip to content</a>
 
-  {# scrim behind the fixed header. Flat pages need it from the start; a hero page
-     gets one too, held at opacity 0 until its hero has scrolled past (see head). #}
-  {% if current != 'home' %}<div class="topfade{% if hasHero %} topfade--hero{% endif %}" aria-hidden="true"></div>{% endif %}
+  {% if not cover %}<div class="topfade" aria-hidden="true"></div>{% endif %}
 
-  {# header: Lumen (the way home) and the section links, on the content gutter.
-     Hero pages (home, events) set them white over the image. #}
-  {% set bare = current == 'home' or hasHero %}
-  <nav class="site-nav{% if bare %} site-nav--hero{% endif %}" aria-label="Sections">
+  <nav class="site-nav" aria-label="Sections">
     <a href="/"{% if current == 'home' %} aria-current="page"{% endif %}>Lumen</a>
     <a href="/events/"{% if current == 'events' %} aria-current="page"{% endif %}>Events</a>
     <a href="/interviews/"{% if current == 'interviews' %} aria-current="page"{% endif %}>Interviews</a>
@@ -91,24 +72,44 @@
     })();
   </script>
 
-  {# event video loops (event hero, home card) are muted and carry no audio track;
-     they start here rather than by autoplay, so they hold still on the poster for
-     visitors who turn off motion and when a browser refuses to play #}
+  {# Muted event and gallery loops start on their poster. #}
   <script>
     (function () {
-      var vids = [].slice.call(document.querySelectorAll("video[data-loop]"));
-      if (!vids.length) return;
       var still = matchMedia("(prefers-reduced-motion: reduce)");
-      function run() {
-        vids.forEach(function (v) {
-          if (still.matches) { v.pause(); return; }
-          v.muted = true;
-          var p = v.play();
-          if (p && p.catch) p.catch(function () {});
-        });
-      }
-      run();
-      if (still.addEventListener) still.addEventListener("change", run);
+      document.querySelectorAll("video[data-loop]").forEach(function (video) {
+        var control = video.parentElement.querySelector(".ev-motion");
+        var pausedByVisitor = false;
+
+        function updateControl() {
+          if (!control) return;
+          control.hidden = still.matches;
+          control.classList.toggle("is-playing", !video.paused);
+          control.setAttribute("aria-label", video.paused ? "Play artwork" : "Pause artwork");
+        }
+
+        function run() {
+          if (still.matches || pausedByVisitor || document.hidden) {
+            video.pause();
+          } else {
+            video.muted = true;
+            var playback = video.play();
+            if (playback) playback.catch(updateControl);
+          }
+          updateControl();
+        }
+
+        if (control) {
+          video.addEventListener("play", updateControl);
+          video.addEventListener("pause", updateControl);
+          control.addEventListener("click", function () {
+            pausedByVisitor = !video.paused;
+            run();
+          });
+        }
+        run();
+        if (still.addEventListener) still.addEventListener("change", run);
+        document.addEventListener("visibilitychange", run);
+      });
     })();
   </script>
 

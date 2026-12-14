@@ -7,31 +7,22 @@ eleventyComputed:
   description: "{{ lumen.settings.home_description }}"
 ---
 {% set ne = lumen.nextEvent %}
-{# the hero leads with the upcoming event's artwork (its video loop, or its poster);
-   with no upcoming artwork it shows a photograph of Eric Ericsonhallen #}
-{% set heroArt = ne and (ne.Video or ne.LeadURL) %}
-<section class="hero{% if heroArt %} hero--art{% endif %}">
-  {% if heroArt %}
-  {% if ne.Video %}<video class="hero__img hero__art" muted loop playsinline preload="none"{% if ne.LeadURL %} poster="{{ ne.LeadURL | img }}"{% endif %} aria-hidden="true" data-loop><source src="{{ ne.Video | img }}" type="video/mp4" /></video>
-  {% else %}<img class="hero__img hero__art" src="{{ ne.LeadURL | img }}" alt="" fetchpriority="high" decoding="async" />{% endif %}
-  {% else %}
-  <img class="hero__img" srcset="/assets/img/photos/olga-androsova-lumenproject-hero-night-sm.jpg 1100w, /assets/img/photos/olga-androsova-lumenproject-hero-night.jpg 2200w" src="/assets/img/photos/olga-androsova-lumenproject-hero-night.jpg" sizes="100vw" alt="Eric Ericsonhallen during Lumen Project in blue light, a beam across the dome over the audience lying on the floor around the musicians, photographed by Olga Androsova" fetchpriority="high" decoding="async" />
-  {% endif %}
+<section class="hero">
   <div class="hero__inner">
+    <img class="hero__img" src="/assets/img/gallery/lumenproject-003.jpg" width="1500" height="1000"
+      alt="{{ site.ogImage.alt }}" fetchpriority="high" decoding="async" />
+
     <h1 class="wordmark">Lumen<span class="l2">Project</span></h1>
     <p class="hero__tag">{{ lumen.settings.tagline }}</p>
-
-    {% if ne %}
-    <div class="hero__scrolls">
-      {# the whole card opens the event (the title link's ::after covers it);
-         the Tickets button sits above that cover #}
-      <div class="nextev">
-        <span class="k">Upcoming</span>
-        <a class="nextev__t" href="{{ ne.url }}">{{ ne.Title }}</a>
-        <span class="nextev__m"><span>{{ ne.Date | eventDate }}</span>{% if ne.Venue %}<span>{{ ne.Venue }}</span>{% endif %}</span>
-        {% if ne.TicketURL %}<a class="badge nextev__tickets" href="{{ ne.TicketURL }}" target="_blank" rel="noopener"{% if ne.TicketsFrom %} data-on-sale="{{ ne.TicketsFrom }}"{% if not ne.ticketsOnSale %} hidden{% endif %}{% endif %}>Tickets &rarr;</a>{% endif %}
-      </div>
-    </div>
-    {% endif %}
   </div>
+
+  {% if ne %}
+  {# The title link covers the row, with Tickets above it. #}
+  <div class="nextev">
+    <span class="k">Upcoming</span>
+    <a class="nextev__t" href="{{ ne.url }}">{{ ne.Title }}</a>
+    <span class="nextev__m"><span>{{ ne.Date | eventDate }}</span>{% if ne.Venue %}<span>{{ ne.Venue }}</span>{% endif %}</span>
+    {% if ne.TicketURL %}<a class="badge nextev__tickets" href="{{ ne.TicketURL }}" target="_blank" rel="noopener"{% if ne.TicketsFrom %} data-on-sale="{{ ne.TicketsFrom }}"{% if not ne.ticketsOnSale %} hidden{% endif %}{% endif %}>Tickets &rarr;</a>{% endif %}
+  </div>
+  {% endif %}
 </section>
