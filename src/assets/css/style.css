@@ -41,6 +41,7 @@
   --page-top:  clamp(4.5rem, 9vw, 7rem);     /* clears the fixed menu */
   --pad:       clamp(1.1rem, 4vw, 3.4rem);   /* page side padding */
   --maxw:      1320px;
+  --gutter:    max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));   /* menu and content edge, every page */
 
   /* — Shape ——————————————————————————————————————————————— */
   --radius:    10px;     /* the one corner radius: cards, photos, badges, the current menu item */
@@ -113,14 +114,15 @@ a:hover { color: var(--ink); }
 
 /* — Navigation ——————————————————————————————————————————————— */
 /* Home and event headers scroll with the cover. Other pages keep the
-   desktop header fixed over a fade in the page colour. */
+   desktop header fixed over a fade in the page colour. The menu sits at the
+   same place on every page: the covers take the page gutter as their edge. */
 .cover-page {
   --paper: #100f0e;
   --ink: #f6f1e7;
   --ink-dim: #d6cfc2;
   --line: #ffffff39;
   --border: 1px solid var(--line);
-  --edge: clamp(24px, 5.25vw, 130px);
+  --edge: var(--gutter);
   --header-height: clamp(80px, 7vw, 128px);
 }
 .cover-page::after { display: none; }
@@ -130,15 +132,12 @@ a:hover { color: var(--ink); }
   background: linear-gradient(var(--paper) 52%, transparent);
 }
 .site-nav {
-  --gutter: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
   position: fixed; z-index: 50; inset: 0 var(--gutter) auto;
   display: flex; align-items: center; gap: clamp(25px, 3vw, 60px);
   height: 72px; white-space: nowrap;
   font: 600 15px/1.3 var(--font-body); text-transform: uppercase; letter-spacing: 0.085em;
 }
-.cover-page .site-nav {
-  position: absolute; --gutter: var(--edge); height: var(--header-height);
-}
+.cover-page .site-nav { position: absolute; }
 .site-nav a {
   display: inline-flex; align-items: center; height: 44px; color: var(--ink);
   text-underline-offset: 7px; text-decoration-thickness: 1px;
@@ -149,11 +148,10 @@ a:hover { color: var(--ink); }
   .site-nav a[target="_blank"] { margin-left: auto; }
 }
 @media (min-width: 761px) and (max-width: 1099px) {
-  .cover-page { --edge: 4vw; }
   .site-nav { font-size: 14px; }
 }
 @media (max-width: 760px) {
-  .cover-page { --edge: clamp(19px, 5.55vw, 36px); --header-height: 202px; }
+  .cover-page { --header-height: 202px; }
   .topfade { display: none; }
   .site-nav, .cover-page .site-nav {
     position: absolute; top: 14px; right: auto; height: auto;
@@ -163,9 +161,6 @@ a:hover { color: var(--ink); }
   .site-nav a { height: 28px; min-width: 44px; text-underline-offset: 4px; }
   .site-nav a:first-child { letter-spacing: inherit; }
   :root { --page-top: calc(6 * 28px + 3rem); }
-}
-@media (max-width: 374px) {
-  .cover-page { --edge: 16px; }
 }
 @media (max-width: 760px) and (max-height: 700px) {
   .cover-page { --header-height: 182px; }
@@ -470,14 +465,6 @@ video.ev-hero__img { width: 125%; }
   text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere;
   margin: 16px 0 0 -0.044em; max-width: 7.8em;
 }
-.ev-motion {
-  position: absolute; top: calc(var(--header-height) + 10px); right: var(--edge);
-  display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer;
-  background: rgb(10 9 8 / 52%); border: 1px solid #fff6; border-radius: 50%; color: white;
-}
-.ev-motion:hover, .ev-motion:focus-visible { background: rgb(10 9 8 / 84%); }
-.ev-motion .pause, .ev-motion.is-playing .play { display: none; }
-.ev-motion.is-playing .pause { display: initial; }
 
 /* Pull the facts into the dark end of the fade. */
 .ev-page {
@@ -516,7 +503,6 @@ video.ev-hero__img { width: 125%; }
   .event-detail { --scene: clamp(395px, 72svh, 770px); --fade: clamp(48px, 8svh, 86px); }
   .ev-hero { padding-block: calc(var(--header-height) + 24px) calc(var(--fade) + 29px); }
   video.ev-hero__img { width: 114%; }
-  .ev-motion { top: 18px; }
   .ev-hero::before {
     background:
       linear-gradient(0deg, var(--paper), rgb(16 15 14 / 87%) 13%, rgb(16 15 14 / 60%) 31%, transparent 51%),

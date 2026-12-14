@@ -74,6 +74,10 @@ module.exports = function (eleventyConfig) {
   }
   eleventyConfig.addFilter("tc", titleCase);
 
+  // event titles on the page: the "//" stays with the words before it, so a
+  // title breaks as the wordmark does ("Lumen Project //", then "Spring 28.2")
+  eleventyConfig.addFilter("keepSlash", (s) => String(s || "").replace(/ \/\/ /g, " // "));
+
   // credits: one per line in the CMS, one run-on paragraph on the page, each
   // line closed with a full stop unless it already ends in punctuation
   eleventyConfig.addFilter("runOn", (raw) =>

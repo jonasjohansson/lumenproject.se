@@ -72,39 +72,19 @@
     })();
   </script>
 
-  {# Muted event and gallery loops start on their poster. #}
+  {# Muted event and gallery loops start on their poster; they hold on it for reduced motion and while the tab is hidden. #}
   <script>
     (function () {
       var still = matchMedia("(prefers-reduced-motion: reduce)");
       document.querySelectorAll("video[data-loop]").forEach(function (video) {
-        var control = video.parentElement.querySelector(".ev-motion");
-        var pausedByVisitor = false;
-
-        function updateControl() {
-          if (!control) return;
-          control.hidden = still.matches;
-          control.classList.toggle("is-playing", !video.paused);
-          control.setAttribute("aria-label", video.paused ? "Play artwork" : "Pause artwork");
-        }
-
         function run() {
-          if (still.matches || pausedByVisitor || document.hidden) {
+          if (still.matches || document.hidden) {
             video.pause();
           } else {
             video.muted = true;
             var playback = video.play();
-            if (playback) playback.catch(updateControl);
+            if (playback) playback.catch(function () {});
           }
-          updateControl();
-        }
-
-        if (control) {
-          video.addEventListener("play", updateControl);
-          video.addEventListener("pause", updateControl);
-          control.addEventListener("click", function () {
-            pausedByVisitor = !video.paused;
-            run();
-          });
         }
         run();
         if (still.addEventListener) still.addEventListener("change", run);

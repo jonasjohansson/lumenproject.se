@@ -35,7 +35,7 @@ eleventyComputed:
   {% if iv.event %}
   <aside class="iv-event" aria-label="Event">
     <p class="fact__k">{% if iv.event.isUpcoming %}See it live{% else %}Event{% endif %}</p>
-    <a class="iv-event__title" href="{{ iv.event.url }}">{{ iv.event.Title }}</a>
+    <a class="iv-event__title" href="{{ iv.event.url }}">{{ iv.event.Title | keepSlash }}</a>
     <p class="iv-event__meta">{% if iv.event.Date %}{{ iv.event.Date | eventDate }}{% if iv.event.meta %} · {% endif %}{% endif %}{{ iv.event.meta }}</p>
     {% if iv.event.isUpcoming and iv.event.TicketURL %}<a class="badge ev-cta" href="{{ iv.event.TicketURL }}" target="_blank" rel="noopener"{% if iv.event.TicketsFrom %} data-on-sale="{{ iv.event.TicketsFrom }}"{% if not iv.event.ticketsOnSale %} hidden{% endif %}{% endif %}>Tickets &rarr;</a>{% endif %}
   </aside>
